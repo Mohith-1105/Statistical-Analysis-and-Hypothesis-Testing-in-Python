@@ -1,0 +1,204 @@
+{
+    "assumptions": {
+        "order_value_shapiro_standard": {
+            "stat": 0.9964131181556782,
+            "p_value": 0.3258313495588935
+        },
+        "order_value_shapiro_1click": {
+            "stat": 0.9967837735840255,
+            "p_value": 0.42494624314355894
+        },
+        "order_value_dagostino_standard": {
+            "stat": 0.19524266191378542,
+            "p_value": 0.9069922886372491
+        },
+        "order_value_levene": {
+            "stat": 6.140897211119787,
+            "p_value": 0.013255880509938135
+        },
+        "retention_levene": {
+            "stat": 1.6213050742224313,
+            "p_value": 0.18224520144928105
+        },
+        "session_duration_shapiro": {
+            "stat": 0.883467743959591,
+            "p_value": 5.776766116165738e-19
+        }
+    },
+    "hypothesis_1": {
+        "title": "Two-Sample Independent t-Test: Checkout Method vs. Order Value",
+        "sample_size_standard": 1724,
+        "sample_size_1click": 1776,
+        "mean_standard": 84.03220417633412,
+        "std_standard": 22.313714874874528,
+        "mean_1click": 94.89039414414412,
+        "std_1click": 24.049687995681634,
+        "mean_difference": 10.858189967810006,
+        "ci_95_lower": 9.321271808860688,
+        "ci_95_upper": 12.395108126759323,
+        "t_stat_student": 13.836388192612791,
+        "p_value_student": 1.9772722934806327e-42,
+        "t_stat_welch": 13.85177373513431,
+        "p_value_welch": 1.622200500242077e-42,
+        "degrees_of_freedom": 3490.890199379774,
+        "cohens_d": 0.4678069275014335,
+        "decision": "Reject Null Hypothesis (H0)"
+    },
+    "hypothesis_2": {
+        "title": "One-Way ANOVA & Tukey HSD: Promotional Tiers vs. Retention Score",
+        "f_stat": 623.3775899141853,
+        "p_value": 0.0,
+        "df_between": 3,
+        "df_within": 3496,
+        "ss_between": 184069.7057371045,
+        "ss_within": 344097.3291674383,
+        "ss_total": 528167.0349045428,
+        "eta_squared": 0.34850661546942613,
+        "tier_summary": {
+            "VIP Loyalty Bundle": {
+                "mean": 71.75599062133647,
+                "std": 9.983238622290028,
+                "count": 853
+            },
+            "10% Coupon": {
+                "mean": 58.29303921568628,
+                "std": 10.267355348179427,
+                "count": 918
+            },
+            "Control (No Discount)": {
+                "mean": 51.839068396226416,
+                "std": 9.727293686349128,
+                "count": 848
+            },
+            "Free Shipping": {
+                "mean": 64.0577639046538,
+                "std": 9.674857004750896,
+                "count": 881
+            }
+        },
+        "tukey_hsd": [
+            {
+                "group1": "10% Coupon",
+                "group2": "Control (No Discount)",
+                "meandiff": -6.453970819459919,
+                "p_adj": 0.0,
+                "lower": -7.668503963483298,
+                "upper": -5.239437675436539,
+                "reject": true
+            },
+            {
+                "group1": "10% Coupon",
+                "group2": "Free Shipping",
+                "meandiff": 5.764724688967576,
+                "p_adj": 0.0,
+                "lower": 4.562073804625122,
+                "upper": 6.967375573310029,
+                "reject": true
+            },
+            {
+                "group1": "10% Coupon",
+                "group2": "VIP Loyalty Bundle",
+                "meandiff": 13.462951405650102,
+                "p_adj": 0.0,
+                "lower": 12.250270016657955,
+                "upper": 14.67563279464225,
+                "reject": true
+            },
+            {
+                "group1": "Control (No Discount)",
+                "group2": "Free Shipping",
+                "meandiff": 12.218695508427494,
+                "p_adj": 0.0,
+                "lower": 10.991977037995166,
+                "upper": 13.445413978859822,
+                "reject": true
+            },
+            {
+                "group1": "Control (No Discount)",
+                "group2": "VIP Loyalty Bundle",
+                "meandiff": 19.91692222511002,
+                "p_adj": 0.0,
+                "lower": 18.680368462713066,
+                "upper": 21.153475987506976,
+                "reject": true
+            },
+            {
+                "group1": "Free Shipping",
+                "group2": "VIP Loyalty Bundle",
+                "meandiff": 7.698226716682527,
+                "p_adj": 0.0,
+                "lower": 6.473341579628265,
+                "upper": 8.923111853736788,
+                "reject": true
+            }
+        ],
+        "decision": "Reject Null Hypothesis (H0)"
+    },
+    "hypothesis_3": {
+        "title": "Chi-Square Test of Independence: Device Type vs. Conversion Status",
+        "chi2_stat": 33.980164399745235,
+        "p_value": 4.181201076254957e-08,
+        "degrees_of_freedom": 2,
+        "sample_size": 3500,
+        "cramers_v": 0.09853232160021,
+        "conversion_rates": {
+            "Desktop": 0.1987662782727896,
+            "Mobile": 0.12021490933512424,
+            "Tablet": 0.15942028985507245
+        },
+        "contingency_detail": {
+            "Desktop": {
+                "Abandoned": {
+                    "observed": 1169,
+                    "expected": 1226.8105714285714,
+                    "std_residual": -1.650511320310579
+                },
+                "Converted": {
+                    "observed": 290,
+                    "expected": 232.18942857142858,
+                    "std_residual": 3.793901409045417
+                }
+            },
+            "Mobile": {
+                "Abandoned": {
+                    "observed": 1310,
+                    "expected": 1252.0362857142857,
+                    "std_residual": 1.638127681921034
+                },
+                "Converted": {
+                    "observed": 179,
+                    "expected": 236.96371428571427,
+                    "std_residual": -3.765436107076829
+                }
+            },
+            "Tablet": {
+                "Abandoned": {
+                    "observed": 464,
+                    "expected": 464.1531428571429,
+                    "std_residual": -0.007108305712887533
+                },
+                "Converted": {
+                    "observed": 88,
+                    "expected": 87.84685714285715,
+                    "std_residual": 0.016339306933665827
+                }
+            }
+        },
+        "decision": "Reject Null Hypothesis (H0)"
+    },
+    "hypothesis_4": {
+        "title": "Mann-Whitney U Test: Recommendation Engine vs. Session Duration",
+        "sample_size_std_rec": 1768,
+        "sample_size_ai_rec": 1732,
+        "median_std_rec": 5.96,
+        "median_ai_rec": 8.614999999999998,
+        "median_difference": 2.6549999999999985,
+        "bootstrapped_ci_95_lower": 2.244874999999999,
+        "bootstrapped_ci_95_upper": 3.0102500000000005,
+        "u_stat": 2016985.5,
+        "z_score": 16.256391809268642,
+        "p_value": 2.0126747224379253e-59,
+        "rank_biserial_correlation": -0.31735439112578767,
+        "decision": "Reject Null Hypothesis (H0)"
+    }
+}
